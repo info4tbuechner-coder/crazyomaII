@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { analyzeConversation } from './services/geminiService';
 import { useAuth } from './AuthContext';
 import { useAnalysisHistory } from './hooks/useAnalysisHistory';
-import { AnalysisResult } from './types';
+import { AnalysisResult, AppLanguage } from './types';
 
 import SplashScreen from './components/SplashScreen';
 import LoginScreen from './components/LoginScreen';
@@ -34,6 +34,7 @@ const App: React.FC = () => {
     const { addAnalysis } = useAnalysisHistory();
     const [isHistoryOpen, setIsHistoryOpen] = useState(false);
     const [currentView, setCurrentView] = useState<'main' | 'help'>('main');
+    const [language, setLanguage] = useState<AppLanguage>('de');
 
     useEffect(() => {
         const timer = setTimeout(() => setShowSplash(false), 2000);
@@ -47,7 +48,7 @@ const App: React.FC = () => {
         }
         setAnalysisState({ status: 'loading', data: null, error: null });
         try {
-            const result = await analyzeConversation(conversation, context, imageBase64);
+            const result = await analyzeConversation(conversation, context, imageBase64, language);
             setAnalysisState({ status: 'success', data: result, error: null });
             addAnalysis(result);
         } catch (err: any) {
@@ -55,7 +56,7 @@ const App: React.FC = () => {
             const errMsg = err?.message || "Omas Brille ist beschlagen. Versuch's nochmal!";
             setAnalysisState({ status: 'error', data: null, error: errMsg });
         }
-    }, [addAnalysis]);
+    }, [addAnalysis, language]);
 
     const handleLoadAnalysis = (result: AnalysisResult) => {
         setAnalysisState({ status: 'success', data: result, error: null });
@@ -73,7 +74,7 @@ const App: React.FC = () => {
                 <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl animate-pulse animation-delay-2000"></div>
             </div>
 
-            <Header onHelpClick={() => setCurrentView('help')} />
+            <Header onHelpClick={() => setCurrentView('help')} language={language} setLanguage={setLanguage} />
             
             <main className="max-w-7xl mx-auto px-4 py-4 sm:py-8">
                 {currentView === 'main' ? (

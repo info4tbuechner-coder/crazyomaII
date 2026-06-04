@@ -1,4 +1,6 @@
 
+export type AppLanguage = 'de' | 'ru';
+
 export interface NarcissisticPattern {
     muster_name: string;
     zitat: string;

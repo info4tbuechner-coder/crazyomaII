@@ -1,6 +1,6 @@
 
 import { GoogleGenAI, Type, Modality, Chat } from "@google/genai";
-import type { AnalysisResult } from '../types';
+import type { AnalysisResult, AppLanguage } from '../types';
 
 let aiInstance: GoogleGenAI | null = null;
 const getAi = (): GoogleGenAI => {
@@ -57,7 +57,7 @@ Falls du dich im Chat-Modus befindest, antworte auf Fragen des Nutzers immer im 
 // Cache für Chat-Instanzen, um Kontext zu wahren
 const chatSessions = new Map<string, Chat>();
 
-export const analyzeConversation = async (conversation: string, context: string, imageBase64?: string): Promise<AnalysisResult> => {
+export const analyzeConversation = async (conversation: string, context: string, imageBase64?: string, language: AppLanguage = 'de'): Promise<AnalysisResult> => {
     // Sorge dafür, dass übermäßig lange Texte Omas Augen (und die Token-Grenzen von Gemini) nicht überfordern
     const maxChars = 300000;
     let safeConversation = conversation || '';
@@ -72,6 +72,11 @@ export const analyzeConversation = async (conversation: string, context: string,
 
     const parts: any[] = [{ text: `Kontext: ${safeContext}\n\nGespräch/Input:\n${safeConversation}` }];
     
+    let languageInstruction = `Antworte auf Deutsch.`;
+    if (language === 'ru') {
+        languageInstruction = `Antworte auf Russisch.`;
+    }
+    
     if (imageBase64) {
         const base64Data = (imageBase64.split(',')[1] || imageBase64).trim();
         parts.push({
@@ -83,7 +88,7 @@ export const analyzeConversation = async (conversation: string, context: string,
         model: "gemini-3.5-flash",
         contents: { parts },
         config: {
-            systemInstruction: systemInstruction + "\nGib deine Antwort als JSON gemäß dem Schema aus.",
+            systemInstruction: systemInstruction + `\n${languageInstruction}\nGib deine Antwort als JSON gemäß dem Schema aus.`,
             responseMimeType: "application/json",
             responseSchema: {
                 type: Type.OBJECT,

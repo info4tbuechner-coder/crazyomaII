@@ -2,12 +2,15 @@
 import React from 'react';
 import { InfoIcon } from './ui/Icons';
 import { useAuth } from '../AuthContext';
+import { AppLanguage } from '../types';
 
 interface HeaderProps {
     onHelpClick: () => void;
+    language: AppLanguage;
+    setLanguage: (lang: AppLanguage) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ onHelpClick }) => {
+const Header: React.FC<HeaderProps> = ({ onHelpClick, language, setLanguage }) => {
     const { logout } = useAuth();
 
     return (
@@ -23,6 +26,20 @@ const Header: React.FC<HeaderProps> = ({ onHelpClick }) => {
                         </h1>
                     </div>
                     <div className="flex items-center gap-4">
+                        <div className="flex bg-slate-900 border border-slate-700/50 rounded-lg p-0.5">
+                            <button
+                                onClick={() => setLanguage('de')}
+                                className={`px-2 py-1 text-xs font-bold rounded ${language === 'de' ? 'bg-purple-600 text-white' : 'text-slate-400'}`}
+                            >
+                                DE
+                            </button>
+                            <button
+                                onClick={() => setLanguage('ru')}
+                                className={`px-2 py-1 text-xs font-bold rounded ${language === 'ru' ? 'bg-purple-600 text-white' : 'text-slate-400'}`}
+                            >
+                                RU
+                            </button>
+                        </div>
                         <button onClick={onHelpClick} className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors">
                             <InfoIcon className="w-5 h-5" />
                             <span className="hidden sm:inline">Was sind narzisstische Muster?</span>
