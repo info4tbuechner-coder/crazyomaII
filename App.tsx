@@ -75,7 +75,7 @@ const App: React.FC = () => {
 
             <Header onHelpClick={() => setCurrentView('help')} />
             
-            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <main className="max-w-7xl mx-auto px-4 py-4 sm:py-8">
                 {currentView === 'main' ? (
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         <div className="lg:col-span-5 xl:col-span-4 space-y-8">

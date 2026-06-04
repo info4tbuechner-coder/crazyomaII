@@ -190,7 +190,7 @@ const ConversationInput: React.FC<ConversationInputProps> = ({ onAnalyze, isLoad
                         ) : (
                             <textarea
                                 id="conversation"
-                                rows={8}
+                                rows={6}
                                 value={conversation}
                                 onChange={(e) => setConversation(e.target.value)}
                                 onPaste={handlePaste}
