@@ -9,13 +9,13 @@ interface CardProps {
 
 const Card: React.FC<CardProps> = ({ children, className = '', padding = 'md' }) => {
     const paddingClasses = {
-        sm: 'p-4',
-        md: 'p-6',
-        lg: 'p-8',
+        sm: 'p-4 sm:p-5',
+        md: 'p-6 sm:p-7',
+        lg: 'p-6 sm:p-8 md:p-10',
     };
 
     return (
-        <div className={`bg-slate-900/50 backdrop-blur-md border border-slate-800/50 rounded-lg shadow-lg ${paddingClasses[padding]} ${className}`}>
+        <div className={`bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl shadow-xl shadow-slate-950/40 relative overflow-hidden transition-all duration-300 ${paddingClasses[padding]} ${className}`}>
             {children}
         </div>
     );

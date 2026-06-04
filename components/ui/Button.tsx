@@ -16,18 +16,18 @@ const Button: React.FC<ButtonProps> = ({
     className = '', 
     ...props 
 }) => {
-    const baseClasses = 'inline-flex items-center justify-center font-semibold rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed';
+    const baseClasses = 'inline-flex items-center justify-center font-bold rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 transition-all duration-150 active:scale-[0.97] hover:scale-[1.01] disabled:opacity-50 disabled:cursor-not-allowed disabled:scale-100 disabled:active:scale-100';
 
     const variantClasses = {
-        primary: 'text-white bg-gradient-to-br from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 focus:ring-purple-500',
-        secondary: 'text-slate-300 bg-slate-800/50 border border-slate-700 hover:bg-slate-700/50 focus:ring-purple-500',
-        danger: 'text-white bg-red-600 hover:bg-red-700 focus:ring-red-500',
+        primary: 'text-white bg-gradient-to-br from-purple-500 via-purple-600 to-pink-500 hover:brightness-110 focus:ring-purple-500 shadow-md shadow-purple-900/10',
+        secondary: 'text-slate-200 bg-slate-800/40 border border-slate-700 hover:bg-slate-755/50 hover:border-slate-650 focus:ring-purple-500',
+        danger: 'text-white bg-gradient-to-r from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 focus:ring-red-500 shadow-md shadow-red-950/10',
     };
 
     const sizeClasses = {
-        sm: 'px-3 py-1.5 text-xs',
-        md: 'px-4 py-2 text-sm',
-        lg: 'px-6 py-3 text-base',
+        sm: 'px-4 py-2 text-xs',
+        md: 'px-5 py-2.5 text-sm',
+        lg: 'px-7 py-3.5 text-base',
     };
 
     return (

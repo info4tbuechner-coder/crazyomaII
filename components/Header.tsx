@@ -15,8 +15,8 @@ const Header: React.FC<HeaderProps> = ({ onHelpClick }) => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     <div className="flex items-center">
-                         <div className="relative flex items-center justify-center w-8 h-8 mr-3 text-xl font-serif text-white rounded-full bg-gradient-to-br from-purple-500 to-pink-500">
-                            O
+                         <div className="relative flex items-center justify-center w-8 h-8 mr-3 text-base font-serif text-white rounded-full bg-gradient-to-br from-purple-500 to-pink-500 shadow shadow-purple-500/20 select-none">
+                            👵
                         </div>
                         <h1 className="text-xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
                             Crazy Oma

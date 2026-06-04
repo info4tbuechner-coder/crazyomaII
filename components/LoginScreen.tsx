@@ -49,13 +49,19 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center animate-fade-in p-4">
-            <div className={`max-w-md w-full p-8 bg-slate-900/50 backdrop-blur-md border border-slate-800/50 rounded-lg shadow-lg ${error ? 'animate-shake' : ''}`}>
+        <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center animate-fade-in p-4 relative overflow-hidden">
+            <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl animate-pulse"></div>
+                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-600/15 rounded-full blur-3xl animate-pulse"></div>
+            </div>
+
+            <div className={`max-w-md w-full p-8 bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl shadow-2xl ${error ? 'animate-shake' : ''} relative z-10`}>
                 <div className="text-center mb-8">
-                     <h1 className="text-4xl font-bold font-serif text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
+                     <span className="text-5xl block mb-3 select-none filter drop-shadow">👵</span>
+                     <h1 className="text-4xl font-black font-serif text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-pink-500 tracking-tight">
                         Crazy Oma
                     </h1>
-                    <p className="text-slate-400 mt-2">"Na, Kindchen? Zeig mal, ob du den Schlüssel zu Omas Stübchen hast."</p>
+                    <p className="text-slate-400 mt-2 text-sm italic">"Na, Kindchen? Zeig mal, ob du den Schlüssel zu Omas Stübchen hast."</p>
                     {!isConfigured && (
                         <div className="mt-3 inline-block bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs px-2.5 py-1 rounded-full font-medium shadow-sm">
                             🔒 Offlinespeicher-Modus (Keine Registrierung erforderlich, Passwort "crazyoma!!")
@@ -69,7 +75,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                             type="button"
                             onClick={handleGoogleAuth}
                             disabled={isGoogleLoading || isLoading}
-                            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 border border-slate-700 hover:border-slate-600 rounded-md shadow-sm text-sm font-medium text-white bg-slate-800/80 hover:bg-slate-800 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 border border-slate-700 hover:border-slate-600 rounded-xl shadow-sm text-sm font-bold text-white bg-slate-800/50 hover:bg-slate-800 transition-all hover:scale-[1.01] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {isGoogleLoading ? (
                                 <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></span>
@@ -99,10 +105,10 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
 
                 <form onSubmit={handleAuth} className="space-y-6">
                     <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-slate-400">
-                            E-Mail
+                        <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                            E-Mail-Adresse
                         </label>
-                        <div className="mt-1">
+                        <div>
                             <input
                                 id="email"
                                 name="email"
@@ -110,16 +116,16 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
-                                className="appearance-none block w-full px-3 py-2 border border-slate-700 rounded-md shadow-sm placeholder-slate-500 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm bg-slate-800/50 text-white"
+                                className="appearance-none block w-full px-3.5 py-2.5 border border-slate-750/90 rounded-xl shadow-inner placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-sm bg-slate-950/40 text-white transition-all duration-200"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label htmlFor="password" className="block text-sm font-medium text-slate-400">
+                        <label htmlFor="password" className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                             Passwort
                         </label>
-                        <div className="mt-1">
+                        <div>
                             <input
                                 id="password"
                                 name="password"
@@ -127,7 +133,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
-                                className="appearance-none block w-full px-3 py-2 border border-slate-700 rounded-md shadow-sm placeholder-slate-500 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm bg-slate-800/50 text-white"
+                                className="appearance-none block w-full px-3.5 py-2.5 border border-slate-750/90 rounded-xl shadow-inner placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-sm bg-slate-950/40 text-white transition-all duration-200"
                             />
                         </div>
                     </div>
@@ -172,7 +178,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                             await loginAsGuest();
                             onLoginSuccess();
                         }}
-                        className="w-full py-2.5 px-4 bg-purple-500/10 hover:bg-purple-500/20 active:scale-[0.98] border border-purple-500/35 hover:border-purple-500/60 rounded-md text-sm font-semibold text-purple-300 transition-all cursor-pointer"
+                        className="w-full py-3 px-4 bg-purple-500/10 hover:bg-purple-500/20 active:scale-[0.98] hover:scale-[1.01] border border-purple-500/35 hover:border-purple-500/60 rounded-xl text-sm font-bold text-purple-300 transition-all duration-150 cursor-pointer"
                     >
                         🚀 Im Demo-Modus fortfahren (Lokaler Speicher)
                     </button>

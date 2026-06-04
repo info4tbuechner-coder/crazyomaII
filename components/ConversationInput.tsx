@@ -143,7 +143,27 @@ const ConversationInput: React.FC<ConversationInputProps> = ({ onAnalyze, isLoad
 
     return (
         <Card className="sticky top-20">
-            <h2 className="text-lg font-semibold text-white mb-4">Erzähl Oma, was los ist</h2>
+            <h2 className="text-lg font-semibold text-white mb-1">Erzähl Oma, was los ist</h2>
+            <p className="text-xs text-slate-400 mb-4">Poste einen Gesprächsverlauf, Chatverläufe, E-Mails oder lade einen Screenshot hoch.</p>
+            
+            {/* Quick Examples Selection */}
+            <div className="mb-4 bg-slate-900/50 p-3 rounded-lg border border-slate-800/80">
+                <p className="text-[11px] font-bold tracking-wider text-purple-400 uppercase mb-2 select-none">💡 Schnellauswahl: Beispiele zum Ausprobieren</p>
+                <div className="flex flex-wrap gap-2">
+                    {EXAMPLE_CONVERSATIONS.map((ex, i) => (
+                        <button
+                            key={i}
+                            type="button"
+                            onClick={() => loadExample(ex)}
+                            className="text-xs bg-slate-800 hover:bg-slate-700/80 border border-slate-700 hover:border-slate-600 rounded-md py-1.5 px-2.5 text-slate-300 font-medium transition-all duration-200 text-left hover:scale-[1.02] active:scale-95 flex items-center gap-1.5"
+                        >
+                            <span>💬</span>
+                            {ex.name.replace("Beispiel ", "")}
+                        </button>
+                    ))}
+                </div>
+            </div>
+
             <div className="space-y-4">
                 <div 
                     onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
@@ -174,8 +194,8 @@ const ConversationInput: React.FC<ConversationInputProps> = ({ onAnalyze, isLoad
                                 value={conversation}
                                 onChange={(e) => setConversation(e.target.value)}
                                 onPaste={handlePaste}
-                                placeholder="Text hier reinkopieren oder Screenshot hochladen..."
-                                className="mt-1 block w-full bg-slate-800/50 border-slate-700 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 text-sm placeholder-slate-500"
+                                placeholder="Füge ein Gespräch, einen Chatverlauf, E-Mails ein oder ziehe einen Screenshot hierhin..."
+                                className="mt-1.5 block w-full bg-slate-950/40 border border-slate-800/90 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-sm placeholder-slate-500 text-slate-100 p-3.5 transition-all duration-200"
                             />
                         )}
                     </div>
@@ -188,16 +208,17 @@ const ConversationInput: React.FC<ConversationInputProps> = ({ onAnalyze, isLoad
                         type="text"
                         value={context}
                         onChange={(e) => setContext(e.target.value)}
-                        placeholder="Z.B. 'Streit mit Mama'"
-                        className="mt-1 block w-full bg-slate-800/50 border-slate-700 rounded-md shadow-sm focus:ring-purple-500 focus:border-purple-500 text-sm placeholder-slate-500 h-10 px-3"
+                        placeholder="Z.B. 'Streit mit Mama', 'Beziehungsaus'..."
+                        className="mt-1.5 block w-full bg-slate-950/40 border border-slate-800/90 rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 text-sm placeholder-slate-500 text-slate-100 h-11 px-4 transition-all duration-200"
                     />
                 </div>
 
                 <div className="flex items-center gap-2 pt-2">
                      <button
-                        title="Bild oder Dokument hochladen"
+                        type="button"
+                        title="Bild, PDF oder Text hochladen"
                         onClick={() => fileInputRef.current?.click()}
-                        className="h-10 w-10 flex items-center justify-center text-slate-400 bg-slate-800/50 border border-slate-700 rounded-full hover:bg-slate-700/50 hover:text-white transition-colors"
+                        className="h-11 w-11 flex items-center justify-center text-slate-300 bg-slate-900/60 hover:bg-purple-950/30 border border-slate-800/95 hover:border-purple-500/40 rounded-xl hover:text-purple-300 transition-all hover:scale-[1.03] active:scale-95 duration-150 shadow"
                     >
                         <UploadIcon className="h-5 w-5"/>
                     </button>
@@ -205,9 +226,10 @@ const ConversationInput: React.FC<ConversationInputProps> = ({ onAnalyze, isLoad
 
                     {isSupported && (
                         <button
-                            title={isListening ? "Aufnahme stoppen" : "Diktieren"}
+                            type="button"
+                            title={isListening ? "Aufnahme stoppen (Diktieren)" : "Gespräch dktieren"}
                             onClick={toggleListening}
-                            className={`h-10 w-10 flex items-center justify-center rounded-full transition-colors ${isListening ? 'bg-red-500 text-white animate-pulse' : 'text-slate-400 bg-slate-800/50 border border-slate-700 hover:bg-slate-700/50 hover:text-white'}`}
+                            className={`h-11 w-11 flex items-center justify-center rounded-xl transition-all hover:scale-[1.03] active:scale-95 duration-150 shadow ${isListening ? 'bg-gradient-to-r from-red-500 to-rose-600 text-white animate-pulse border-0' : 'text-slate-300 bg-slate-900/60 hover:bg-pink-950/30 border border-slate-800/95 hover:border-pink-500/40 hover:text-pink-400'}`}
                         >
                             <MicIcon className="h-5 w-5" />
                         </button>

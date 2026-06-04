@@ -83,7 +83,9 @@ export const useAnalysisHistory = () => {
         }
 
         try {
-            await setDoc(doc(db, `users/${user.uid}/history`, newAnalysis.id), newAnalysis);
+            // Clean undefined values for Firestore compatibility
+            const cleanedAnalysis = JSON.parse(JSON.stringify(newAnalysis));
+            await setDoc(doc(db, `users/${user.uid}/history`, newAnalysis.id), cleanedAnalysis);
         } catch (error) {
             console.error("Error adding analysis:", error);
         }

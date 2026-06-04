@@ -41,20 +41,25 @@ const HistorySidebar: React.FC<HistorySidebarProps> = ({ isOpen, onClose, onLoad
                     {history.length > 0 ? (
                         <>
                             <div className="flex-grow overflow-y-auto p-4 space-y-3">
-                                {history.map((item) => (
-                                    <div key={item.id} className="p-3 bg-slate-800/50 rounded-lg border border-slate-700/50">
+                                 {history.map((item) => (
+                                    <div key={item.id} className="p-4 bg-slate-800/20 hover:bg-slate-800/40 rounded-xl border border-slate-800/80 hover:border-purple-500/20 shadow-sm transition-all duration-150">
                                         <div className="flex justify-between items-start">
                                             <div>
-                                                <p className="text-sm font-semibold text-purple-300">{new Date(item.timestamp).toLocaleString('de-DE')}</p>
-                                                <p className="text-xs text-slate-400 mt-1 line-clamp-2">{item.original_text}</p>
+                                                <p className="text-xs font-bold text-purple-400 tracking-wide">{new Date(item.timestamp).toLocaleString('de-DE')}</p>
+                                                <p className="text-xs text-slate-300 mt-1.5 font-medium line-clamp-2 leading-relaxed italic">"{item.original_text || 'Screenshot Analyse'}"</p>
                                             </div>
-                                            <button onClick={() => removeAnalysis(item.id)} className="text-slate-500 hover:text-red-400 p-1 flex-shrink-0">
+                                            <button 
+                                                onClick={() => removeAnalysis(item.id)} 
+                                                className="text-slate-500 hover:text-red-400 p-1.5 flex-shrink-0 transition-colors hover:scale-105 active:scale-95 duration-150"
+                                                title="Löschen"
+                                            >
                                                 <TrashIcon className="h-4 w-4" />
                                             </button>
                                         </div>
-                                        <div className="mt-2">
-                                            <button onClick={() => onLoadAnalysis(item)} className="text-sm font-semibold text-pink-400 hover:text-pink-300">
-                                                Analyse laden
+                                        <div className="mt-3 flex items-center justify-between border-t border-slate-800/50 pt-2.5">
+                                            <span className="text-[10px] font-mono font-semibold bg-pink-500/10 text-pink-400 py-0.5 px-2 rounded border border-pink-500/10">Score: {item.narzissmus_score || '0'}</span>
+                                            <button onClick={() => onLoadAnalysis(item)} className="text-xs font-bold text-pink-400 hover:text-pink-300 transition-colors cursor-pointer hover:underline">
+                                                Analyse laden →
                                             </button>
                                         </div>
                                     </div>
